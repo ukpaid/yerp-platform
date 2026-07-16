@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore YERP-Naija's evidence-backed assessment of priority electoral reforms in Nigeria." />
+    <title>Reform Intelligence | YERP-Naija</title>
+    <link rel="shortcut icon" href="assets/img/faicon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/animate.css" />
+    <link rel="stylesheet" href="assets/css/aos.css" />
+    <link rel="stylesheet" href="assets/css/icons.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/normalize.css" />
+    <link rel="stylesheet" href="assets/css/reform-detail.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="yerp-header"></div>
+    <script>
+        fetch('header.html').then(res => {
+            if (!res.ok) throw new Error(`Header request failed: ${res.status}`);
+            return res.text();
+        }).then(html => {
+            document.getElementById('yerp-header').innerHTML = html;
+        }).catch(error => console.error('Header include failed:', error));
+    </script>
+
+    <main>
+        <section class="intelligence-hero">
+            <div class="container-wide">
+                <div class="breadcrumb-lite"><a href="index.html">Home</a><span>›</span><a href="reforms.html">Reform Tracker</a><span>›</span><span id="detailBreadcrumbTitle">Loading...</span></div>
+                <div class="hero-panel">
+                    <div class="hero-panel-inner">
+                        <div class="hero-main">
+                            <div class="pill-label"><span class="pill-dot"></span><span id="detailPill">Reform Intelligence</span></div>
+                            <h1 class="detail-title" id="detailTitle">Loading Reform...</h1>
+                            <p class="detail-sub" id="detailSummary">Loading reform summary...</p>
+                            <div class="hero-assessment-selector">
+  <div class="hero-assessment-selector-head">
+    <div>
+      <span class="hero-selector-kicker">
+        Choose what you want to see
+      </span>
+
+      <h3>Select an assessment</h3>
+
+      <p>
+        Select an election below to view its score, evidence and
+        implementation details. You can also open the national
+        baseline for comparison.
+      </p>
+    </div>
+
+    <div class="hero-current-assessment">
+      <span>Currently viewing</span>
+
+      <strong id="selectedAssessmentLabel">
+        Loading assessment...
+      </strong>
+    </div>
+  </div>
+
+  <div
+    class="hero-assessment-options"
+    id="assessmentHistoryTrack"
+  >
+    <div class="assessment-history-loading">
+      Loading available assessments...
+    </div>
+  </div>
+</div>
+                            <div class="hero-actions"><a href="#assessmentAudit" class="btn-yerp-primary">Explore the Evidence ↓</a><a href="report-issue.html" class="btn-yerp-ghost">Report an Issue ↗</a></div>
+                        </div>
+                        <aside class="score-module">
+<div class="score-module-top">
+  <div class="score-top">
+    <div>
+      <div class="score-label">
+        Implementation Score
+      </div>
+
+      <div class="score-number" id="detailScore">
+        --%
+      </div>
+    </div>
+
+    <div class="score-ring" id="scoreRing"></div>
+  </div>
+
+  <div class="score-assessment-context">
+    <strong id="detailAssessmentLabel">
+      Loading assessment...
+    </strong>
+
+    <span id="detailScoreCaption">
+      Loading assessment information...
+    </span>
+  </div>
+</div>
+
+<div class="score-breakdown">
+  <div class="score-breakdown-head">
+    <div>
+      <span>Performance Breakdown</span>
+      <strong>What makes up this score?</strong>
+    </div>
+
+    <small>Score / maximum</small>
+  </div>
+
+  <div class="mini-score-list">
+
+    <div class="mini-score-item">
+      <div class="mini-score-meta">
+        <span>Legal Framework</span>
+        <strong id="miniLegalScore">-- / 20</strong>
+      </div>
+
+      <div class="mini-score-track">
+        <span id="miniLegalBar"></span>
+      </div>
+    </div>
+
+    <div class="mini-score-item">
+      <div class="mini-score-meta">
+        <span>Administrative Readiness</span>
+        <strong id="miniAdministrativeScore">
+          -- / 25
+        </strong>
+      </div>
+
+      <div class="mini-score-track">
+        <span id="miniAdministrativeBar"></span>
+      </div>
+    </div>
+
+    <div class="mini-score-item">
+      <div class="mini-score-meta">
+        <span>Public Communication</span>
+        <strong id="miniCommunicationScore">
+          -- / 15
+        </strong>
+      </div>
+
+      <div class="mini-score-track">
+        <span id="miniCommunicationBar"></span>
+      </div>
+    </div>
+
+    <div class="mini-score-item">
+      <div class="mini-score-meta">
+        <span>Operational Evidence</span>
+        <strong id="miniOperationalScore">
+          -- / 30
+        </strong>
+      </div>
+
+      <div class="mini-score-track">
+        <span id="miniOperationalBar"></span>
+      </div>
+    </div>
+
+    <div class="mini-score-item">
+      <div class="mini-score-meta">
+        <span>Transparency</span>
+        <strong id="miniTransparencyScore">
+          -- / 10
+        </strong>
+      </div>
+
+      <div class="mini-score-track">
+        <span id="miniTransparencyBar"></span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="score-footer-meta">
+  <div>
+    <span>Status</span>
+    <strong id="detailStatus">--</strong>
+  </div>
+
+  <div>
+    <span>Updated</span>
+    <strong id="detailUpdated">--</strong>
+  </div>
+</div>
+</aside>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section
+  class="implementation-intelligence"
+  id="implementationIntelligence"
+>
+  <div class="container-wide">
+
+    <div class="implementation-hub">
+
+      <div class="implementation-hub-head">
+        <div>
+          <div class="section-eyebrow">
+            Implementation Across Elections
+          </div>
+
+          <h2 class="section-title">
+            How is this reform performing?
+          </h2>
+
+          <p class="section-body">
+            Review the selected assessment’s score, completion level and
+   performance across the five implementation areas.
+          </p>
+        </div>
+      </div>
+
+      <div class="implementation-selected-summary">
+
+        <div class="selected-score-block">
+          <span class="summary-label">
+            Selected score
+          </span>
+
+          <div class="selected-score-value">
+            <strong id="implementationOverallScore">
+              --
+            </strong>
+            <span>/ 100</span>
+          </div>
+
+          <div class="implementation-score-progress">
+            <span id="implementationOverallBar"></span>
+          </div>
+        </div>
+
+        <div class="selected-summary-item">
+          <span>Change from baseline</span>
+
+          <strong
+            class="summary-change neutral"
+            id="overallDifferenceValue"
+          >
+            0.0
+          </strong>
+
+          <small id="overallDifferenceText">
+            Select an electoral event assessment to compare it
+            with the national baseline.
+          </small>
+        </div>
+
+        <div class="selected-summary-item">
+          <span>Assessment progress</span>
+
+          <strong>
+            <span id="selectedAnsweredQuestions">--</span>
+            of
+            <span id="selectedTotalQuestions">--</span>
+          </strong>
+
+          <small>indicators assessed</small>
+
+          <div class="implementation-score-progress">
+            <span id="assessmentCompletionBar"></span>
+          </div>
+        </div>
+
+        <div class="selected-summary-meta">
+          <div>
+            <span>Status</span>
+            <strong id="selectedAssessmentStatus">
+              --
+            </strong>
+          </div>
+
+          <div>
+            <span>Period</span>
+            <strong id="selectedAssessmentPeriod">
+              --
+            </strong>
+          </div>
+
+          <div>
+            <span>Assessment</span>
+            <strong id="implementationAssessmentName">
+              National Baseline
+            </strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="health-card intelligence-health-card">
+      <div class="health-head">
+        <div>
+          <div class="section-eyebrow">
+            Implementation Health
+          </div>
+
+          <h2 class="section-title">
+            Performance by assessment area
+          </h2>
+        </div>
+
+        <span
+          class="health-assessment-name"
+          id="healthAssessmentName"
+        >
+          National Baseline
+        </span>
+      </div>
+
+      <div class="dimension-grid">
+        <div class="dimension-card">
+          <span>Legal Framework</span>
+          <strong id="legalScore">-- / 20</strong>
+          <div class="bar">
+            <div class="bar-fill" id="legalBar"></div>
+          </div>
+        </div>
+
+        <div class="dimension-card">
+          <span>Administrative Readiness</span>
+          <strong id="administrativeScore">-- / 25</strong>
+          <div class="bar">
+            <div
+              class="bar-fill"
+              id="administrativeBar"
+            ></div>
+          </div>
+        </div>
+
+        <div class="dimension-card">
+          <span>Public Communication</span>
+          <strong id="communicationScore">-- / 15</strong>
+          <div class="bar">
+            <div
+              class="bar-fill"
+              id="communicationBar"
+            ></div>
+          </div>
+        </div>
+
+        <div class="dimension-card">
+          <span>Operational Evidence</span>
+          <strong id="operationalScore">-- / 30</strong>
+          <div class="bar">
+            <div
+              class="bar-fill"
+              id="operationalBar"
+            ></div>
+          </div>
+        </div>
+
+        <div class="dimension-card">
+          <span>Transparency & Accountability</span>
+          <strong id="transparencyScore">-- / 10</strong>
+          <div class="bar">
+            <div
+              class="bar-fill"
+              id="transparencyBar"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+        <section class="audit-section" id="assessmentAudit">
+            <div class="container-wide">
+                <div class="audit-intro-card">
+                    <div>
+                        <div class="section-eyebrow">Evidence-Backed Assessment</div>
+                        <h2 class="section-title">See exactly how this reform was scored</h2>
+                        <p class="section-copy">Every score is tied to specific questions, assessor explanations and supporting evidence. Open each section to review the complete public audit trail.</p>
+                    </div>
+                    <div class="audit-summary">
+                        <div class="audit-summary-item"><strong id="auditQuestionCount">--</strong><span>Assessment indicators</span></div>
+                        <div class="audit-summary-item"><strong id="auditEvidenceCount">--</strong><span>Supporting evidence items</span></div>
+                        <div class="audit-summary-item"><strong id="auditSectionCount">--</strong><span>Assessment areas</span></div>
+                    </div>
+                </div>
+                <div class="assessment-status-note" id="assessmentStatusNote"><span class="assessment-status-dot"></span>
+                    <div><strong id="publicAssessmentStatus">Assessment status</strong>
+                        <p id="publicAssessmentPeriod">Loading assessment information...</p>
+                    </div>
+                </div>
+                <div class="assessment-accordion" id="assessmentSectionsList">
+                    <div class="assessment-loading">Loading evidence-backed assessment...</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="supporting-section">
+            <div class="container-wide">
+                <div class="content-layout">
+                    <div>
+                        <article class="section-card">
+                            <div class="section-eyebrow">About This Reform</div>
+                            <h2 class="section-title">Background and YERP-Naija’s position</h2>
+                            <p class="section-copy" id="detailOverview">Loading reform background...</p>
+                            <div class="about-reform-grid">
+                                <div class="overview-tile"><strong>What changed</strong><span id="detailWhatChanged">Loading...</span></div>
+                                <div class="overview-tile"><strong>Why it matters</strong><span id="detailWhyItMatters">Loading...</span></div>
+                                <div class="overview-tile"><strong>Youth impact</strong><span id="detailYouthImpact">Loading...</span></div>
+                                <div class="overview-tile"><strong>YERP-Naija position</strong><span id="detailYerpPosition">Loading...</span></div>
+                            </div>
+                        </article>
+                        <article class="section-card">
+                            <div class="section-eyebrow">Latest Activity</div>
+                            <h2 class="section-title">Recent movement on this reform</h2>
+                            <div class="list-stack" id="updatesList">
+                                <div class="list-item">Loading updates...</div>
+                            </div>
+                        </article>
+                        <article class="section-card">
+                            <div class="section-eyebrow">Implementation Timeline</div>
+                            <h2 class="section-title">Actions taken and next milestones</h2>
+                            <div class="timeline" id="timelineList">
+                                <div class="timeline-item">Loading timeline...</div>
+                            </div>
+                        </article>
+                        <article class="section-card">
+                            <div class="section-eyebrow">General Documents</div>
+                            <h2 class="section-title">Other supporting sources</h2>
+                            <div class="list-stack" id="documentsList">
+                                <div class="list-item">Loading documents...</div>
+                            </div>
+                        </article>
+                        <article class="section-card">
+                            <div class="section-eyebrow">Recommendations</div>
+                            <h2 class="section-title">Recommended actions</h2>
+                            <div class="list-stack" id="recommendationsList">
+                                <div class="list-item">Loading recommendations...</div>
+                            </div>
+                        </article>
+                    </div>
+                    <aside class="side-card">
+                        <div class="section-eyebrow">Citizen Reports</div>
+                        <h3 class="section-title" style="font-size:1.45rem;">Community evidence</h3>
+                        <div class="side-stat"><strong id="reportCount">--</strong><span>citizen report(s) linked to this reform</span></div>
+                        <div class="mini-count-grid">
+                            <div class="mini-count"><strong id="updatesCount">--</strong><span>Updates</span></div>
+                            <div class="mini-count"><strong id="documentsCount">--</strong><span>Documents</span></div>
+                            <div class="mini-count"><strong id="recommendationsCount">--</strong><span>Actions</span></div>
+                        </div>
+                        <div class="list-stack" id="latestReportsList">
+                            <div class="list-item">Loading reports...</div>
+                        </div><a href="report-issue.html" class="btn-yerp-primary" style="width:100%;margin-top:1rem;">Report an Issue ↗</a>
+                        <div style="margin-top:1.5rem;">
+                            <div class="section-eyebrow">Related Reforms</div>
+                            <div id="relatedReformsList">
+                                <div class="related-card"><strong>Loading...</strong><span>Please wait</span></div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="footer-cta">
+            <div class="container-wide">
+                <div>
+                    <h2 id="footerTitle">Seen a reform gap?</h2>
+                    <p id="footerText">Your report helps YERP-Naija track whether reforms are working in real life.</p>
+                </div><a href="report-issue.html" class="btn-yerp-primary">Submit a Citizen Report ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/jquery-3.5.0.js"></script>
+    <script src="assets/js/jquery-migrate.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/vendor/aos.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/reform-detail.js"></script>
+</body>
+
+</html>

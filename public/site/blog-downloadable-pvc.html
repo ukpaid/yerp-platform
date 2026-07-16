@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="assets/img/faicon.png" type="image/x-icon" />
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css" />
+  <link rel="stylesheet" href="assets/css/animate.css" type="text/css" />
+  <link rel="stylesheet" href="assets/css/swiper.min.css" />
+  <link rel="stylesheet" href="assets/css/aos.css" type="text/css" />
+  <link rel="stylesheet" href="assets/css/icons.css" type="text/css" />
+  <link rel="stylesheet" href="assets/css/main.css" type="text/css" />
+  <link rel="stylesheet" href="assets/css/normalize.css" type="text/css" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <title>Making Downloadable PVCs Work for Citizens · YERP-Naija</title>
+  <meta name="description" content="A YERP-Naija youth perspective on downloadable PVCs, access and citizen participation." />
+  <style>
+    :root{--green:#005b4f;--green2:#063d35;--gold:#f5b400;--red:#d71920;--ink:#0f172a;--muted:#64748b;--paper:#f8fafc;--card:#ffffff;}
+    body.yerp-blog-body{background:radial-gradient(circle at top right,#f5b40022,transparent 32%),radial-gradient(circle at bottom left,#005b4f16,transparent 34%),#f8fafc;color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+    header{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(148,163,184,.32);}
+    main{padding-top:5.5rem;padding-bottom:4rem;}
+    .eyebrow{display:inline-flex;align-items:center;gap:.45rem;padding:.36rem .8rem;border-radius:999px;background:#fff7d6;color:#5f4300;font-weight:800;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid #f5d76d;}
+    .dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--gold);display:inline-block;}
+    .hero-title{font-size:clamp(2.4rem,6vw,5.2rem);line-height:.93;font-weight:900;letter-spacing:-.06em;color:var(--green2);margin:.9rem 0 .75rem;}
+    .hero-title span{color:var(--gold);position:relative;display:inline-block;}
+    .lead-copy{font-size:1.05rem;color:#475569;max-width:46rem;line-height:1.75;}
+    .btn-yerp{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:999px;padding:.85rem 1.25rem;font-weight:800;text-decoration:none;transition:.2s ease;}
+    .btn-primary-yerp{background:var(--green);color:#fff;box-shadow:0 16px 35px rgba(0,91,79,.22);}
+    .btn-primary-yerp:hover{transform:translateY(-2px);color:#fff;box-shadow:0 18px 45px rgba(0,91,79,.28);}
+    .btn-light-yerp{background:#fff;color:var(--green);border:1px solid #cbd5e1;}
+    .hero-card{position:relative;background:#fff;border-radius:2rem;border:1px solid #e2e8f0;box-shadow:0 28px 80px rgba(15,23,42,.09);padding:1.1rem;overflow:hidden;}
+    .hero-card:before{content:"";position:absolute;inset:auto -16% -18% -16%;height:45%;background:linear-gradient(120deg,var(--green),var(--gold));border-radius:50% 50% 0 0;opacity:.95;}
+    .hero-card img{position:relative;z-index:1;width:100%;display:block;border-radius:1.4rem;}
+    .story-card{background:#fff;border:1px solid #e2e8f0;border-radius:1.6rem;overflow:hidden;box-shadow:0 18px 50px rgba(15,23,42,.06);height:100%;}
+    .story-card .thumb{background:#fff7d6;min-height:230px;display:flex;align-items:flex-end;justify-content:center;padding:1rem 1rem 0;}
+    .story-card .thumb img{max-width:100%;height:260px;object-fit:contain;object-position:bottom;}
+    .story-body{padding:1.35rem;}
+    .tag{display:inline-block;border-radius:999px;background:#dcfce7;color:#166534;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800;padding:.25rem .65rem;margin-bottom:.7rem;}
+    .story-body h2{font-size:1.35rem;line-height:1.12;font-weight:900;color:var(--green2);margin-bottom:.5rem;}
+    .story-body p{color:#64748b;font-size:.94rem;line-height:1.65;}
+    .meta{font-size:.82rem;color:#64748b;margin:.7rem 0 1rem;}
+    .section-title{font-weight:900;color:var(--green2);letter-spacing:-.03em;}
+    .article-wrap{background:#fff;border:1px solid #e2e8f0;border-radius:2rem;box-shadow:0 22px 70px rgba(15,23,42,.07);overflow:hidden;}
+    .article-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:1.2rem;align-items:center;padding:2rem;background:linear-gradient(135deg,#fff 0%,#fff7d6 100%);}
+    .article-hero img{width:100%;max-height:520px;object-fit:contain;object-position:bottom;}
+    .article-title{font-size:clamp(2.2rem,5vw,4.8rem);line-height:.92;font-weight:900;color:var(--green2);letter-spacing:-.06em;margin:.8rem 0;}
+    .article-title span{color:var(--gold);}
+    .author-card{border-left:5px solid var(--gold);padding:.7rem 1rem;background:#fff;border-radius:.8rem;color:#334155;font-size:.95rem;}
+    .article-content{padding:2.2rem;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:2rem;}
+    .article-content article{font-size:1.02rem;line-height:1.85;color:#334155;}
+    .article-content h2{font-size:1.65rem;color:var(--green2);font-weight:900;margin:2rem 0 .7rem;}
+    .article-content h3{font-size:1.15rem;color:var(--green2);font-weight:900;margin:1.5rem 0 .45rem;}
+    .pullquote{background:var(--green);color:#fff;border-radius:1.3rem;padding:1.4rem;font-size:1.35rem;line-height:1.28;font-weight:900;margin:1.5rem 0;box-shadow:0 18px 45px rgba(0,91,79,.22);}
+    .sidebar{position:sticky;top:7rem;align-self:start;}
+    .download-box{background:var(--green2);color:#fff;border-radius:1.4rem;padding:1.25rem;box-shadow:0 22px 50px rgba(0,0,0,.18);}
+    .download-box h3{font-size:1.15rem;color:#fff;margin:0 0 .45rem;font-weight:900;}
+    .download-box p{color:#d1fae5;font-size:.9rem;line-height:1.6;}
+    .recommend-list{padding:0;margin:.5rem 0 0;list-style:none;}
+    .recommend-list li{display:flex;gap:.65rem;padding:.7rem 0;border-bottom:1px solid #e2e8f0;color:#334155;}
+    .num{flex:0 0 2.2rem;height:2.2rem;border-radius:.7rem;background:#fff7d6;color:#9a6b00;font-weight:900;display:inline-flex;align-items:center;justify-content:center;}
+    @media(max-width:991.98px){.article-hero,.article-content{grid-template-columns:1fr}.sidebar{position:static}.article-hero{padding:1.25rem}.article-content{padding:1.35rem}.hero-card{margin-top:1.8rem}}
+</style>
+</head>
+<body class="yerp-blog-body">
+<div id="wrapper"><div id="content"><div id="yerp-header"></div>
+<main>
+  <section class="container py-5">
+    <div class="article-wrap">
+      <div class="article-hero">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> New Policy Brief</span>
+          <h1 class="article-title">Making Downloadable PVCs <span>Work</span> for Citizens</h1>
+          <p class="lead-copy mb-3">A Youth Perspective on Access and Citizen Participation</p>
+          <div class="author-card"><strong>By Abimbola Aladejate-Salako</strong><br>South-West Coordinator, Youth Electoral Reform Project (YERP-Naija)</div>
+          <div class="mt-4 d-flex flex-wrap" style="gap:.7rem;">
+            <a class="btn-yerp btn-primary-yerp" href="Yerp_Naija_Blog_Story_PVC.pdf" target="_blank" rel="noopener">Download the PDF</a>
+            <a class="btn-yerp btn-light-yerp" href="yerp-blog.html">Back to Blog</a>
+          </div>
+        </div>
+        <img src="assets/img/downloadable-pvc-youth.png" alt="Three Nigerian youths holding Permanent Voter Cards">
+      </div>
+      <div class="article-content">
+        <article>
+          <p>Thousands of Nigerians, particularly young people, persons with disabilities, civil society organizations and democracy advocates, have long argued that citizens should not lose their right to vote simply because a Permanent Voter's Card is lost, damaged, destroyed or inaccessible.</p>
+          <p>The introduction of the downloadable PVC in the Electoral Act 2026 is therefore a significant victory for electoral inclusion and one of the most citizen-centered reforms in Nigeria's recent electoral history. The Electoral Act, 2026 introduced the concept of a downloadable PVC, which INEC has now incorporated into its Regulations and Guidelines for the Conduct of Elections 2026.</p>
+          <div class="pullquote">The downloadable PVC is not just a convenience; it is a gateway to inclusion, participation and a stronger democracy.</div>
+          <h2>Why this matters for young voters</h2>
+          <p>For young voters who move frequently for education, employment or national service, and for persons with disabilities who often face additional barriers in accessing electoral services, this reform has the potential to remove a longstanding obstacle to participation.</p>
+          <p>It signals a shift away from viewing the physical PVC as the sole gateway to voting and toward a system where voter registration and biometric verification through the Bimodal Voter Accreditation System remain the ultimate basis for electoral participation.</p>
+          <h2>The current gap</h2>
+          <p>At a welcome ceremony for the INEC Chairman, Prof Joash Amupitan, at the Commission’s Headquarters in Ekiti State on May 20, the INEC Chairman confirmed that voters who request downloadable PVCs will be eligible to participate in the upcoming gubernatorial elections in Ekiti and Osun States and the 2027 general elections, using this new provision.</p>
+          <p>However, with less than ten days to the conduct of Ekiti gubernatorial elections, INEC has not issued clear documentation to inform eligible voters and citizens on how they can access, download, print or use these downloadable PVCs.</p>
+          <h2>What INEC should clarify</h2>
+          <p>INEC should move quickly to provide additional information addressing eligibility, access, security, verification and voter education.</p>
+          <ul class="recommend-list">
+            <li><span class="num">01</span><span><strong>Eligibility:</strong> Clearly define who can access a downloadable PVC and under what circumstances.</span></li>
+            <li><span class="num">02</span><span><strong>Access:</strong> Establish and publicize a secure portal through which eligible voters can obtain a copy.</span></li>
+            <li><span class="num">03</span><span><strong>Security:</strong> Assure citizens that downloadable PVCs contain verifiable security features that prevent forgery or abuse.</span></li>
+            <li><span class="num">04</span><span><strong>Verification:</strong> Explain how election officials will validate downloadable PVCs during accreditation.</span></li>
+            <li><span class="num">05</span><span><strong>Voter education:</strong> Roll out a nationwide voter education campaign to support implementation.</span></li>
+          </ul>
+          <h2>Conclusion</h2>
+          <p>The debate over the downloadable PVC is not ultimately about technology. It is about whether Nigeria is prepared to remove unnecessary barriers between citizens and their constitutional right to vote. Making access to downloadable PVCs easy and timely is an important step toward upholding citizen participation, one of the main pillars of democracy.</p>
+        </article>
+        <aside class="sidebar">
+          <div class="download-box">
+            <h3>Download the full policy brief</h3>
+            <p>Read the complete YERP-Naija brief with the full argument, context and recommendations.</p>
+            <a class="btn-yerp" style="background:#f5b400;color:#063d35;width:100%;" href="Yerp_Naija_Blog_Story_PVC.pdf" target="_blank" rel="noopener">Open PDF</a>
+          </div>
+          <div class="mt-4" style="font-size:.9rem;color:#64748b;line-height:1.7;">
+            <strong style="color:#063d35;">Share this story</strong><br>
+            Copy this page link and share it with young voters, CSOs, journalists and democracy advocates.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="prgoress_indicator"><svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102"><path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" /></svg></div>
+</div></div>
+  <script src="assets/js/jquery-3.5.0.js" type="text/javascript"></script>
+  <script src="assets/js/jquery-migrate.min.js" type="text/javascript"></script>
+  <script src="assets/js/popper.min.js" type="text/javascript"></script>
+  <script src="assets/js/bootstrap.min.js" type="text/javascript"></script>
+  <script src="assets/js/vendor/aos.js" type="text/javascript"></script>
+  <script src="assets/js/main.js" type="text/javascript"></script>
+  <script>
+    fetch('header.html')
+      .then(res => res.text())
+      .then(html => document.getElementById('yerp-header').innerHTML = html)
+      .catch(err => console.error('Header include failed:', err));
+  </script>
+
+</body></html>

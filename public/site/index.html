@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <meta name="description" content="Track Nigeria’s electoral reform implementation with YERP-Naija. Follow reform progress, report electoral issues, and access verified updates ahead of 2027." />
+    <meta name="keywords" content="YERP-Naija, Electoral Reform Tracker Nigeria, Electoral Act 2026, Reform Implementation, Citizen Reporting, BVAS, IReV, Downloadable PVC, CVR, Youth Participation" />
+    <meta name="author" content="YERP-Naija Consortium" />
+    <meta name="theme-color" content="#22c55e" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content="YERP-Naija Electoral Reform Tracker" />
+    <meta property="og:description" content="We fought for electoral reforms. Now we are tracking whether they are being implemented across Nigeria." />
+    <meta property="og:image" content="https://yerp-naija.org/assets/og-image.jpg" />
+    <meta property="og:url" content="https://yerp-naija.org" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="YERP-Naija" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@YERPNaija" />
+    <meta name="twitter:title" content="YERP-Naija Electoral Reform Tracker" />
+    <meta name="twitter:description" content="Track reform progress, report electoral issues, and follow verified updates on Nigeria’s Electoral Act 2026 implementation." />
+    <meta name="twitter:image" content="https://yerp-naija.org/assets/twitter-card.jpg" />
+
+    <title>YERP-Naija Electoral Reform Tracker | Monitoring Electoral Act 2026 Implementation</title>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="assets/img/faicon.png" type="image/x-icon" />
+
+    <!-- Bootstrap 4.5 -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css" />
+    <link rel="stylesheet" href="assets/css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="assets/css/swiper.min.css" />
+    <link rel="stylesheet" href="assets/css/aos.css" type="text/css" />
+    <link rel="stylesheet" href="assets/css/icons.css" type="text/css" />
+    <link rel="stylesheet" href="assets/css/main.css" type="text/css" />
+    <link rel="stylesheet" href="assets/css/normalize.css" type="text/css" />
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+  --yerp-green: #22c55e;
+  --yerp-green-dark: #059669;
+  --yerp-orange: #f97316;
+  --yerp-purple: #7c3aed;
+  --yerp-pink: #fb37ff;
+  --yerp-red: #f43f5e;
+  --yerp-blue: #06b6d4;
+  --yerp-ink: #070b2d;
+  --yerp-muted: #59627a;
+  --yerp-bg: #fbfdff;
+  --yerp-soft: #eef3f8;
+  --yerp-card: #ffffff;
+  --shadow-soft: 0 20px 70px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 18px 45px rgba(15, 23, 42, 0.07);
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.yerp-tracker-home {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 0% 8%, rgba(251, 55, 255, 0.12) 0, transparent 28%),
+    radial-gradient(circle at 100% 26%, rgba(124, 58, 237, 0.12) 0, transparent 28%),
+    radial-gradient(circle at 100% 78%, rgba(34, 197, 94, 0.14) 0, transparent 26%),
+    linear-gradient(180deg, #ffffff 0%, #f8fbff 58%, #ffffff 100%);
+  color: var(--yerp-ink);
+  font-family: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+body.yerp-tracker-home::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .45;
+  background-image: radial-gradient(circle, rgba(7, 11, 45, .08) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
+  z-index: 0;
+}
+
+#wrapper,
+#content,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  background: rgba(255,255,255,.82) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(226, 232, 240, .7);
+}
+
+a {
+  color: inherit;
+}
+
+.container-wide {
+  width: min(1240px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.btn-yerp-primary,
+.btn-yerp-ghost,
+.btn-yerp-dark {
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .94rem;
+  padding: .86rem 1.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  white-space: nowrap;
+}
+
+.btn-yerp-primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #16a34a 0%, #22c55e 50%, #4ade80 100%);
+  box-shadow: 0 18px 42px rgba(34, 197, 94, .32);
+  border: 0;
+}
+
+.btn-yerp-primary:hover,
+.btn-yerp-ghost:hover,
+.btn-yerp-dark:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.btn-yerp-primary:hover {
+  color: #fff;
+  box-shadow: 0 22px 52px rgba(34, 197, 94, .42);
+}
+
+.btn-yerp-ghost {
+  color: var(--yerp-ink);
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(203, 213, 225, .95);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .04);
+}
+
+.btn-yerp-dark {
+  color: #fff;
+  background: #071126;
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, .2);
+}
+
+.pill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: #064e3b;
+  background: rgba(255,255,255,.86);
+  border: 1px solid rgba(203, 213, 225, .85);
+  border-radius: 999px;
+  padding: .42rem .82rem;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .04);
+}
+
+.pill-dot {
+  width: .62rem;
+  height: .62rem;
+  border-radius: 50%;
+  background: var(--yerp-green);
+  box-shadow: 0 0 0 7px rgba(34, 197, 94, .16);
+  flex: 0 0 auto;
+}
+
+/* HERO FIX */
+.hero-wrap {
+  padding: 4.6rem 0 1.8rem;
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(430px, .92fr) minmax(540px, 1.08fr);
+  gap: 46px;
+  align-items: center;
+}
+
+.hero-copy {
+  max-width: 560px;
+  min-width: 0;
+}
+
+.hero-title {
+  font-family: "Instrument Sans", system-ui, sans-serif !important;
+  font-weight: 900 !important;
+  font-size: clamp(3.05rem, 3.65vw, 4.85rem) !important;
+  line-height: .94 !important;
+  letter-spacing: -0.065em !important;
+  color: #070b2d !important;
+  margin: 1.25rem 0 1.15rem !important;
+  max-width: 560px !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+.gradient-word {
+  background: linear-gradient(100deg, #22c55e 0%, #f97316 45%, #fb37ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+.hero-sub {
+  max-width: 535px;
+  color: #46516a;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 1.6rem;
+}
+
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.35rem;
+}
+
+.action-note {
+  color: #303958;
+  font-weight: 700;
+  font-size: .93rem;
+  margin-top: .2rem;
+}
+
+.hero-art-card {
+  position: relative;
+  min-height: 520px;
+  border-radius: 34px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 5% 0%, rgba(34, 197, 94, .45) 0, transparent 36%),
+    radial-gradient(circle at 100% 0%, rgba(251, 55, 255, .43) 0, transparent 45%),
+    linear-gradient(135deg, #e8fff1 0%, #eefbff 32%, #e6d4ff 70%, #c55cff 100%);
+  box-shadow: 0 30px 90px rgba(88, 28, 135, .17);
+  isolation: isolate;
+}
+
+.hero-art-card::before,
+.hero-art-card::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-art-card::before {
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(255,255,255,.58);
+  border-radius: 50%;
+  left: -145px;
+  top: 110px;
+  box-shadow: 0 0 0 34px rgba(255,255,255,.08), 0 0 0 70px rgba(255,255,255,.055);
+}
+
+.hero-art-card::after {
+  width: 140px;
+  height: 140px;
+  right: 64px;
+  top: 58px;
+  background-image: radial-gradient(circle, rgba(255,255,255,.48) 2px, transparent 2.4px);
+  background-size: 18px 18px;
+  opacity: .85;
+}
+
+.hero-art-card img {
+  position: absolute;
+  right: -28px;
+  bottom: -8px;
+  width: min(98%, 720px);
+  height: auto;
+  max-height: 545px;
+  object-fit: contain;
+  z-index: 2;
+  filter: drop-shadow(0 22px 30px rgba(15, 23, 42, .12));
+}
+
+.score-float {
+  position: absolute;
+  left: 26px;
+  bottom: 30px;
+  width: 286px;
+  min-height: 178px;
+  z-index: 4;
+  border-radius: 22px;
+  padding: 1.55rem 1.55rem 1.2rem;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(15, 23, 42, .88), rgba(15, 23, 42, .7));
+  box-shadow: 0 26px 60px rgba(15, 23, 42, .34);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.18);
+}
+
+.score-float-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.score-value {
+  font-size: 3.2rem;
+  font-weight: 900;
+  line-height: .9;
+  color: #75ff63;
+  letter-spacing: -.05em;
+}
+
+.score-ring {
+  width: 74px;
+  height: 74px;
+  border-radius: 999px;
+  background: conic-gradient(#22c55e 0 68%, rgba(148, 163, 184, .22) 68% 100%);
+  display: grid;
+  place-items: center;
+}
+
+.score-ring::after {
+  content: "";
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, .9);
+}
+
+.score-label {
+  font-size: .82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #e5e7eb;
+  margin-bottom: 1.05rem;
+}
+
+.score-caption {
+  color: #e7eef8;
+  font-size: .86rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.stats-rail {
+  margin-top: 2.1rem;
+  border-radius: 46px;
+  background: rgba(255,255,255,.9);
+  border: 1px solid rgba(226,232,240,.92);
+  box-shadow: 0 30px 80px rgba(15, 23, 42, .09);
+  padding: 1.1rem 1.55rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  overflow: hidden;
+}
+
+.rail-item {
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+  padding: .6rem 1.2rem;
+  border-right: 1px solid rgba(203,213,225,.7);
+}
+
+.rail-item:last-child {
+  border-right: 0;
+}
+
+.rail-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.45rem;
+  flex: 0 0 auto;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.34);
+}
+
+.rail-green {
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+}
+
+.rail-orange {
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+}
+
+.rail-purple {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.rail-cyan {
+  background: linear-gradient(135deg, #06b6d4, #22c55e);
+}
+
+.rail-value {
+  display: block;
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--yerp-ink);
+  font-weight: 900;
+  letter-spacing: -.04em;
+}
+
+.rail-label {
+  display: block;
+  color: #5b6580;
+  font-size: .86rem;
+  line-height: 1.25;
+  margin-top: .25rem;
+}
+
+/* REFORM PULSE / BODY */
+.section-eyebrow {
+  color: #05a65b;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 800;
+  margin-bottom: .55rem;
+}
+
+.section-title {
+  color: var(--yerp-ink);
+  font-size: clamp(1.85rem, 2.3vw, 2.45rem);
+  line-height: 1.02;
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+
+.section-sub {
+  color: var(--yerp-muted);
+  font-size: .98rem;
+  line-height: 1.7;
+  margin: .9rem 0 0;
+  max-width: 620px;
+}
+
+.home-section {
+  padding: 3.4rem 0 1.6rem;
+}
+
+.pulse-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 32px;
+  align-items: start;
+}
+
+.pulse-layout > div:first-child {
+  min-width: 0;
+}
+
+.pulse-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.pulse-heading-row .section-title {
+  margin-bottom: 0;
+}
+
+.pulse-heading-row .btn-yerp-ghost {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.pulse-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+/*
+ * Override old narrow-card or horizontal-flex rules.
+ */
+.pulse-card-grid > * {
+  min-width: 0;
+}
+
+.pulse-card-grid .pulse-card,
+.pulse-card-grid .reform-card,
+.pulse-card-grid article,
+.pulse-card-grid > a {
+  width: auto !important;
+  max-width: none !important;
+  min-height: 240px;
+  margin: 0 !important;
+  flex: initial !important;
+}
+
+.pulse-card,
+.reform-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 240px;
+  padding: 22px;
+  overflow: hidden;
+  color: #071126;
+  text-align: left;
+  text-decoration: none;
+  border: 1px solid #dfe6ef;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, .05);
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.pulse-card:hover,
+.reform-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 197, 94, .65);
+  box-shadow: 0 20px 42px rgba(15, 23, 42, .09);
+}
+
+.pulse-card h3,
+.reform-card h3,
+.pulse-card-title,
+.reform-card-title {
+  margin: 18px 0 0;
+  color: #071126;
+  font-size: 1.08rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.pulse-card p,
+.reform-card p,
+.pulse-card-description,
+.reform-card-description {
+  margin: 12px 0 0;
+  color: #64748b;
+  font-size: .88rem;
+  line-height: 1.6;
+}
+
+.pulse-card .status-pill,
+.reform-card .status-pill {
+  align-self: flex-start;
+  margin-top: 14px;
+}
+
+.pulse-card p,
+.reform-card p,
+.pulse-card-description,
+.reform-card-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.pulse-card-footer,
+.reform-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: #16a34a;
+  font-size: .78rem;
+  font-weight: 900;
+}
+
+
+@media (max-width: 1100px) {
+  .pulse-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .alerts-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .pulse-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pulse-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pulse-card,
+  .reform-card {
+    min-height: 0;
+  }
+}
+
+
+.mini-reform-card {
+  min-height: 254px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid rgba(226,232,240,.98);
+  box-shadow: var(--shadow-card);
+  padding: 1rem .9rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.mini-reform-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 60px rgba(15, 23, 42, .1);
+  text-decoration: none;
+}
+
+.mini-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.05rem;
+  font-size: 1.75rem;
+  background: #dcfce7;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.75), 0 12px 26px rgba(34,197,94,.18);
+}
+
+.mini-green {
+  background: radial-gradient(circle at 30% 20%, #fff 0, transparent 45%), #dcfce7;
+  color: #16a34a;
+}
+
+.mini-orange {
+  background: radial-gradient(circle at 30% 20%, #fff 0, transparent 45%), #ffedd5;
+  color: #f97316;
+}
+
+.mini-purple {
+  background: radial-gradient(circle at 30% 20%, #fff 0, transparent 45%), #ede9fe;
+  color: #7c3aed;
+}
+
+.mini-yellow {
+  background: radial-gradient(circle at 30% 20%, #fff 0, transparent 45%), #fef3c7;
+  color: #d97706;
+}
+
+.mini-blue {
+  background: radial-gradient(circle at 30% 20%, #fff 0, transparent 45%), #e0e7ff;
+  color: #4f46e5;
+}
+
+.mini-title {
+  min-height: 39px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1.18;
+  color: var(--yerp-ink);
+  margin: 0 0 .65rem;
+}
+
+.mini-status {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: .28rem .62rem;
+  font-size: .67rem;
+  font-weight: 800;
+  margin-bottom: .95rem;
+}
+
+.status-delayed {
+  background: #ffe4e6;
+  color: #e11d48;
+}
+
+.status-progress {
+  background: #ffedd5;
+  color: #f97316;
+}
+
+.status-active {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.status-partial {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.status-monitoring {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+.mini-desc {
+  color: #667085;
+  font-size: .78rem;
+  line-height: 1.55;
+  margin: auto 0 0;
+}
+
+.alerts-panel {
+  background: rgba(255,255,255,.86);
+  border: 1px solid rgba(226,232,240,.95);
+  border-radius: 24px;
+  padding: 1.3rem;
+  box-shadow: var(--shadow-soft);
+  height: 100%;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.05rem;
+}
+
+.panel-header h3 {
+  margin: 0;
+  color: #05a65b;
+  font-size: .84rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.panel-header a {
+  color: #16a34a;
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.alert-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: .8rem;
+  align-items: center;
+  padding: .74rem 0;
+  border-bottom: 1px solid rgba(226,232,240,.85);
+}
+
+.alert-row:last-of-type {
+  border-bottom: 0;
+}
+
+.alert-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+}
+
+.alert-red {
+  background: #ffe4e6;
+  color: #e11d48;
+}
+
+.alert-green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.alert-purple {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.alert-orange {
+  background: #ffedd5;
+  color: #f97316;
+}
+
+.alert-copy {
+  color: var(--yerp-ink);
+  font-size: .82rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.alert-time {
+  color: #8a94a9;
+  font-size: .72rem;
+  white-space: nowrap;
+}
+
+.community-cta {
+  margin-top: 1rem;
+  border-radius: 22px;
+  padding: 1.45rem 1.1rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(34,197,94,.24), transparent 56%),
+    radial-gradient(circle at 100% 80%, rgba(251,55,255,.23), transparent 55%),
+    #f7fbff;
+}
+
+.community-cta h4 {
+  font-size: 1.28rem;
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -.04em;
+  margin-bottom: .45rem;
+  color: #05081f;
+}
+
+.community-cta p {
+  margin: 0 auto 1rem;
+  max-width: 260px;
+  color: #667085;
+  font-size: .82rem;
+  line-height: 1.55;
+}
+
+.monitoring-band {
+  margin-top: 2.2rem;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 8% 50%, rgba(34,197,94,.22), transparent 22%),
+    radial-gradient(circle at 45% 0%, rgba(251,55,255,.10), transparent 30%),
+    radial-gradient(circle at 100% 50%, rgba(34,197,94,.18), transparent 28%),
+    rgba(255,255,255,.9);
+  border: 1px solid rgba(226,232,240,.96);
+  box-shadow: var(--shadow-soft);
+  padding: 1.55rem 1.65rem;
+}
+
+.monitor-title {
+  color: #05a65b;
+  font-size: .82rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 900;
+  margin-bottom: 1.2rem;
+}
+
+.monitor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 190px;
+  align-items: center;
+  gap: 16px;
+}
+
+.monitor-stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 12px;
+  border-right: 1px solid rgba(203,213,225,.75);
+}
+
+.monitor-stat:nth-child(4) {
+  border-right: 0;
+}
+
+.monitor-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  flex: 0 0 auto;
+}
+
+.monitor-stat strong {
+  display: block;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--yerp-ink);
+  font-weight: 900;
+  letter-spacing: -.04em;
+}
+
+.monitor-stat span {
+  display: block;
+  color: #5b6580;
+  font-size: .82rem;
+  line-height: 1.25;
+  margin-top: .25rem;
+  font-weight: 700;
+}
+
+.mini-map {
+  display: grid;
+  grid-template-columns: repeat(7, 18px);
+  grid-auto-rows: 18px;
+  gap: 4px;
+  justify-content: center;
+  align-content: center;
+  min-height: 120px;
+}
+
+.map-cell {
+  border-radius: 7px;
+  transform: rotate(8deg);
+  background: #bbf7d0;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.6);
+}
+
+.map-mid {
+  background: #facc15;
+}
+
+.map-high {
+  background: #f97316;
+}
+
+.map-low {
+  background: #86efac;
+}
+
+.map-legend {
+  display: flex;
+  justify-content: center;
+  gap: .65rem;
+  color: #667085;
+  font-size: .72rem;
+  margin-top: .3rem;
+}
+
+.legend-dot {
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: .25rem;
+}
+
+.news-section {
+  padding: 2.4rem 0 1.8rem;
+}
+
+.news-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.news-card {
+  background: #fff;
+  border: 1px solid rgba(226,232,240,.98);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  min-height: 315px;
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, .1);
+  text-decoration: none;
+}
+
+.news-thumb {
+  height: 116px;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(34,197,94,.35), transparent 50%),
+    linear-gradient(135deg, #dbeafe, #e9d5ff);
+  overflow: hidden;
+}
+
+.news-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.05);
+}
+
+.news-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.news-tag {
+  align-self: start;
+  padding: .25rem .5rem;
+  border-radius: 999px;
+  color: #16a34a;
+  background: #dcfce7;
+  font-size: .66rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: .75rem;
+}
+
+.news-tag.report {
+  color: #7c3aed;
+  background: #ede9fe;
+}
+
+.news-tag.mention {
+  color: #4f46e5;
+  background: #e0e7ff;
+}
+
+.news-title {
+  color: var(--yerp-ink);
+  font-size: .98rem;
+  line-height: 1.25;
+  font-weight: 900;
+  margin: 0 0 auto;
+}
+
+.news-meta {
+  color: #7b849a;
+  font-size: .76rem;
+  margin-top: 1rem;
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+
+.partners-strip {
+  padding: 1rem 0 4rem;
+}
+
+.partners-label {
+  color: #05a65b;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-weight: 900;
+  margin-bottom: 1rem;
+}
+
+.partner-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.partner-card {
+  min-height: 64px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.75);
+  border: 1px solid rgba(226,232,240,.92);
+  display: grid;
+  place-items: center;
+  padding: .9rem;
+  color: #334155;
+  font-size: .78rem;
+  text-align: center;
+  font-weight: 800;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .035);
+}
+
+.footer-cta {
+  background: #071126;
+  color: #f8fafc;
+  padding: 4.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-cta::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(34,197,94,.25), transparent 35%),
+    radial-gradient(circle at 100% 100%, rgba(251,55,255,.2), transparent 38%);
+  pointer-events: none;
+}
+
+.footer-cta .container-wide {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 430px;
+  gap: 42px;
+  align-items: center;
+}
+
+.footer-pill {
+  display: inline-flex;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.14);
+  color: #bbf7d0;
+  padding: .36rem .8rem;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-weight: 900;
+  margin-bottom: 1rem;
+}
+
+.footer-title {
+  font-size: clamp(2rem, 3.4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -.06em;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.footer-sub {
+  color: #cbd5e1;
+  line-height: 1.7;
+  max-width: 620px;
+  margin-bottom: 1.5rem;
+}
+
+.footer-chat-card {
+  border-radius: 26px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.13);
+  padding: 1.4rem;
+  box-shadow: 0 24px 80px rgba(0,0,0,.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.chat-bubble {
+  border-radius: 18px;
+  padding: 1rem;
+  background: rgba(255,255,255,.09);
+  color: #f8fafc;
+  margin-bottom: .95rem;
+  line-height: 1.55;
+  font-size: .92rem;
+}
+
+.chat-bubble.right {
+  background: rgba(34,197,94,.18);
+  margin-left: 2rem;
+}
+
+.bubble-meta {
+  display: block;
+  color: #cbd5e1;
+  font-size: .74rem;
+  margin-top: .45rem;
+}
+
+.loading_overlay {
+  background-color: #f8fafc;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1199.98px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    max-width: 760px;
+  }
+
+  .hero-title {
+    max-width: 760px !important;
+    font-size: clamp(3rem, 7vw, 5rem) !important;
+  }
+
+  .hero-art-card {
+    min-height: 500px;
+  }
+
+  .pulse-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pulse-card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .monitor-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .monitor-stat:nth-child(2) {
+    border-right: 0;
+  }
+
+  .mini-map-wrap {
+    grid-column: span 2;
+  }
+
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .hero-wrap {
+    padding-top: 5rem;
+  }
+
+  .stats-rail {
+    grid-template-columns: repeat(2, 1fr);
+    border-radius: 30px;
+  }
+
+  .rail-item:nth-child(2) {
+    border-right: 0;
+  }
+
+  .rail-item:nth-child(-n+2) {
+    border-bottom: 1px solid rgba(203,213,225,.7);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .partner-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .container-wide {
+    width: min(100% - 28px, 1240px);
+  }
+
+  .hero-wrap {
+    padding: 4.2rem 0 1rem;
+    min-height: auto;
+  }
+
+  .hero-title {
+    font-size: clamp(2.65rem, 12vw, 4rem) !important;
+    line-height: .96 !important;
+    letter-spacing: -0.055em !important;
+  }
+
+  .hero-art-card {
+    min-height: 420px;
+    border-radius: 26px;
+  }
+
+  .hero-art-card img {
+    width: 110%;
+    right: -40px;
+  }
+
+  .score-float {
+    width: 235px;
+    left: 18px;
+    bottom: 18px;
+    padding: 1.1rem;
+  }
+
+  .score-value {
+    font-size: 2.55rem;
+  }
+
+  .score-ring {
+    width: 58px;
+    height: 58px;
+  }
+
+  .score-ring::after {
+    width: 40px;
+    height: 40px;
+  }
+
+  .stats-rail {
+    grid-template-columns: 1fr;
+    padding: .7rem;
+  }
+
+  .rail-item {
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(203,213,225,.7);
+  }
+
+  .rail-item:last-child {
+    border-bottom: 0;
+  }
+
+  .pulse-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mini-reform-card {
+    min-height: 230px;
+  }
+
+  .monitor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .monitor-stat {
+    border-right: 0;
+    border-bottom: 1px solid rgba(203,213,225,.7);
+    padding-bottom: 1rem;
+  }
+
+  .mini-map-wrap {
+    grid-column: auto;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .alerts-kicker,
+.community-cta-kicker {
+  display: block;
+  margin-bottom: .3rem;
+  color: #16a34a;
+  font-size: .64rem;
+  font-weight: 900;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.panel-header > div {
+  min-width: 0;
+}
+
+.panel-header h3 {
+  margin: 0;
+}
+
+.citizen-alert-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.citizen-alert-row:hover .alert-copy {
+  color: #16a34a;
+}
+
+.alert-content {
+  min-width: 0;
+}
+
+.alert-report-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: .45rem;
+  color: #94a3b8;
+  font-size: .65rem;
+  font-weight: 700;
+}
+
+.alert-severity {
+  padding: .35rem .55rem;
+  border-radius: 999px;
+  font-size: .62rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.alert-critical.alert-severity {
+  color: #be123c;
+  background: #ffe4e6;
+}
+
+.alert-high.alert-severity {
+  color: #c2410c;
+  background: #ffedd5;
+}
+
+.alert-medium.alert-severity {
+  color: #a16207;
+  background: #fef9c3;
+}
+
+.alert-low.alert-severity {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.alert-icon.alert-critical {
+  color: #e11d48;
+  background: #ffe4e6;
+}
+
+.alert-icon.alert-high {
+  color: #f97316;
+  background: #ffedd5;
+}
+
+.alert-icon.alert-medium {
+  color: #ca8a04;
+  background: #fef9c3;
+}
+
+.alert-icon.alert-low {
+  color: #16a34a;
+  background: #dcfce7;
+}
+
+.report-verified {
+  color: #15803d;
+}
+
+.report-review {
+  color: #c2410c;
+}
+
+.alerts-empty {
+  display: grid;
+  gap: .35rem;
+  padding: 1rem;
+  color: #64748b;
+  border: 1px dashed #cbd5e1;
+  border-radius: 16px;
+  background: #f8fafc;
+}
+
+.alerts-empty strong {
+  color: #071126;
+}
+
+@media (max-width: 600px) {
+  .citizen-alert-row {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .alert-severity {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+  .news-top {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .partner-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3V8DCQ4W82"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'G-3V8DCQ4W82');
+    </script>
+</head>
+
+<body class="yerp-tracker-home">
+    <div id="wrapper">
+        <div id="content">
+
+            <div id="yerp-header"></div>
+            <script>
+                fetch('header.html')
+                    .then(res => {
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        return res.text();
+                    })
+                    .then(html => {
+                        document.getElementById('yerp-header').innerHTML = html;
+                    })
+                    .catch(err => {
+                        console.error('Header include failed:', err);
+                    });
+            </script>
+
+            <main>
+
+                <!-- HERO -->
+                <!-- HERO -->
+                <section class="hero-wrap">
+                    <div class="container-wide">
+                        <div class="hero-grid">
+
+                            <div class="hero-copy" data-aos="fade-right">
+                                <div class="pill-label">
+                                    <span class="pill-dot"></span>
+                                    Live Reform Tracker
+                                </div>
+
+                                <h1 class="hero-title">
+                                    We Fought for Electoral Reforms.<br>
+                                    Now We’re <span class="gradient-word">Tracking</span><br>
+                                    Their <span class="gradient-word">Implementation.</span>
+                                </h1>
+
+                                <p class="hero-sub">
+                                    The Youth Electoral Reform Project (YERP-Naija) is monitoring the implementation of Nigeria’s Electoral Act 2026, tracking commitments, identifying gaps, and giving citizens a voice.
+                                </p>
+
+                                <div class="hero-ctas">
+                                    <a href="reforms.html" class="btn-yerp-primary">View Reform Tracker ↗</a>
+                                    <a href="report-issue.html" class="btn-yerp-ghost">Report an Electoral Issue ⚭</a>
+                                </div>
+
+                                <div class="action-note">10,324+ young Nigerians already taking action</div>
+                            </div>
+
+                            <div class="hero-art-card" data-aos="fade-left">
+                                <img src="assets/img/charity/ch1.svg" alt="Young Nigerians tracking electoral reform implementation">
+
+                                <div class="score-float">
+                                    <div class="score-float-main">
+                                        <div class="score-value" id="heroOverallScore">--%</div>
+                                        <div class="score-ring"></div>
+                                    </div>
+                                    <div class="score-label">Overall Reform Score</div>
+                                    <p class="score-caption">Tracking progress. Driving change. Building a better democracy.</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="stats-rail" data-aos="fade-up">
+                            <div class="rail-item">
+                                <div class="rail-icon rail-green">♙</div>
+                                <div>
+                                    <span class="rail-value" id="railOverallScore">--%</span>
+                                    <span class="rail-label">Overall Reform<br>Score</span>
+                                </div>
+                            </div>
+
+                            <div class="rail-item">
+                                <div class="rail-icon rail-orange">✓</div>
+                                <div>
+                                    <span class="rail-value" id="railImplemented">--</span>
+                                    <span class="rail-label">Implemented<br>Reforms</span>
+                                </div>
+                            </div>
+
+                            <div class="rail-item">
+                                <div class="rail-icon rail-purple">◷</div>
+                                <div>
+                                    <span class="rail-value" id="railInProgress">--</span>
+                                    <span class="rail-label">In Progress<br>Reforms</span>
+                                </div>
+                            </div>
+
+                            <div class="rail-item">
+                                <div class="rail-icon rail-cyan">!</div>
+                                <div>
+                                    <span class="rail-value" id="railDelayed">--</span>
+                                    <span class="rail-label">Delayed<br>Reforms</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- REFORM PULSE + ALERTS -->
+                <section class="home-section" id="ReformPulse">
+                    <div class="container-wide">
+                        <div class="pulse-layout">
+                            <div>
+                                <div class="section-eyebrow">Reform Pulse</div>
+                                <div class="pulse-heading-row">
+                                    <div>
+                                        <h2 class="section-title">Are Electoral Reforms<br>Being Implemented?</h2>
+                                    </div>
+                                    <a href="reforms.html" class="btn-yerp-ghost mt-2">View All Reforms ↗</a>
+                                </div>
+
+                                <div class="pulse-card-grid" id="featuredReformsGrid">
+                                    <p style="color:#667085;">Loading reforms...</p>
+                                </div>
+                            </div>
+
+                            <aside class="alerts-panel" id="Alerts" data-aos="fade-left">
+                                <div class="panel-header">
+                                    <div>
+                                        <span class="alerts-kicker">
+                                            Citizen Reports
+                                        </span>
+                                    </div>
+
+                                    <a href="citizen-reports.html">
+                                        See All Reports
+                                    </a>
+                                </div>
+
+                                <div id="latestAlertsList">
+                                    <p style="color:#667085;">Loading alerts...</p>
+                                </div>
+
+                                <div class="community-cta">
+                                    <span class="community-cta-kicker">
+                                        YOUR EXPERIENCE MATTERS
+                                    </span>
+
+                                    <h4>Elections for your area dey work?</h4>
+
+                                    <p>
+                                      Registration stress? PVC wahala? BVAS issues? Violence? Intimidation?
+
+  Tell us wetin you experience so we fit know whether these electoral reforms dey work for your area—not just for paper.
+                                    </p>
+
+                                    <a href="report-issue.html" class="btn-yerp-primary">
+                                        Share Your Experience
+                                    </a>
+                                </div>
+                            </aside>
+                        </div>
+
+                        <!-- Monitoring dashboard strip -->
+                        <div class="monitoring-band" id="CitizenReports" data-aos="fade-up">
+                            <div class="monitor-title">Electoral Reform Monitoring Dashboard</div>
+                            <div class="monitor-grid">
+                                <div class="monitor-stat">
+                                    <div class="monitor-icon rail-green">♙</div>
+                                    <div>
+                                        <strong id="monitorCitizenReports">--</strong>
+                                        <span>Citizen Reports<br>Received</span>
+                                    </div>
+                                </div>
+
+                                <div class="monitor-stat">
+                                    <div class="monitor-icon rail-orange">✓</div>
+                                    <div>
+                                        <strong id="monitorVerifiedReports">--</strong>
+                                        <span>Verified Reports</span>
+                                    </div>
+                                </div>
+
+                                <div class="monitor-stat">
+                                    <div class="monitor-icon rail-purple">⌖</div>
+                                    <div>
+                                        <strong id="monitorStates">37</strong>
+                                        <span>States + FCT<br>Reporting</span>
+                                    </div>
+                                </div>
+
+                                <div class="monitor-stat">
+                                    <div class="monitor-icon rail-cyan">◈</div>
+                                    <div>
+                                        <strong id="monitorVerificationRate">--%</strong>
+                                        <span>Verification<br>Rate</span>
+                                    </div>
+                                </div>
+
+                                <div class="mini-map-wrap">
+                                    <div class="mini-map" aria-label="Nigeria issue heatmap">
+                                        <span class="map-cell map-low"></span><span class="map-cell map-low"></span><span class="map-cell map-low"></span><span class="map-cell map-mid"></span><span class="map-cell map-low"></span><span class="map-cell map-low"></span><span
+                                          class="map-cell map-low"></span>
+                                        <span class="map-cell map-low"></span><span class="map-cell map-mid"></span><span class="map-cell map-low"></span><span class="map-cell map-mid"></span><span class="map-cell map-high"></span><span class="map-cell map-low"></span><span
+                                          class="map-cell map-low"></span>
+                                        <span class="map-cell map-low"></span><span class="map-cell map-low"></span><span class="map-cell map-mid"></span><span class="map-cell map-high"></span><span class="map-cell map-high"></span><span class="map-cell map-mid"></span><span
+                                          class="map-cell map-low"></span>
+                                        <span class="map-cell map-low"></span><span class="map-cell map-mid"></span><span class="map-cell map-high"></span><span class="map-cell map-high"></span><span class="map-cell map-mid"></span><span class="map-cell map-low"></span><span
+                                          class="map-cell map-low"></span>
+                                        <span class="map-cell map-low"></span><span class="map-cell map-low"></span><span class="map-cell map-mid"></span><span class="map-cell map-mid"></span><span class="map-cell map-low"></span><span class="map-cell map-low"></span><span
+                                          class="map-cell map-low"></span>
+                                    </div>
+                                    <div class="map-legend">
+                                        <span><i class="legend-dot" style="background:#f97316"></i>High</span>
+                                        <span><i class="legend-dot" style="background:#facc15"></i>Medium</span>
+                                        <span><i class="legend-dot" style="background:#86efac"></i>Low</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- LATEST NEWS / PRESS / MENTIONS -->
+                <section class="news-section" id="Mentions">
+                    <div class="container-wide">
+                        <div class="news-top">
+                            <div>
+                                <div class="section-eyebrow">Latest News & Mentions</div>
+                                <h2 class="section-title" style="font-size:1.75rem;">Latest news & public updates</h2>
+                            </div>
+                            <a href="press.html" class="btn-yerp-ghost">View All News</a>
+                        </div>
+
+                        <div class="news-grid" id="homePressGrid">
+                            <!-- Fallback cards load first; JS replaces them if press-api.php returns data. -->
+                            <a href="press.html" class="news-card">
+                                <div class="news-thumb"><img src="assets/img/charity/ch7.svg" alt="YERP-Naija news"></div>
+                                <div class="news-body">
+                                    <span class="news-tag">News</span>
+                                    <h3 class="news-title">INEC Announces Expansion of Continuous Voter Registration Centres</h3>
+                                    <div class="news-meta"><span>May 21, 2026</span><span>·</span><span>Read More</span></div>
+                                </div>
+                            </a>
+
+                            <a href="press.html" class="news-card">
+                                <div class="news-thumb"><img src="assets/img/charity/ch6.svg" alt="YERP-Naija stakeholders"></div>
+                                <div class="news-body">
+                                    <span class="news-tag">News</span>
+                                    <h3 class="news-title">Stakeholders Call for Urgent Release of Downloadable PVC Framework</h3>
+                                    <div class="news-meta"><span>May 20, 2026</span><span>·</span><span>Read More</span></div>
+                                </div>
+                            </a>
+
+                            <a href="scorecard.html" class="news-card">
+                                <div class="news-thumb"><img src="assets/img/charity/ch2.svg" alt="YERP-Naija scorecard"></div>
+                                <div class="news-body">
+                                    <span class="news-tag report">Report</span>
+                                    <h3 class="news-title">YERP-Naija Quarterly Reform Scorecard: Q1 2027 Results Released</h3>
+                                    <div class="news-meta"><span>May 19, 2026</span><span>·</span><span>Read More</span></div>
+                                </div>
+                            </a>
+
+                            <a href="press.html" class="news-card">
+                                <div class="news-thumb"><img src="assets/img/charity/ch5.svg" alt="YERP-Naija media mention"></div>
+                                <div class="news-body">
+                                    <span class="news-tag mention">Mention</span>
+                                    <h3 class="news-title">Media Highlights Youth Demand for Stronger Electoral Offences Enforcement</h3>
+                                    <div class="news-meta"><span>May 18, 2026</span><span>·</span><span>Read More</span></div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FINAL CTA -->
+                <section class="footer-cta">
+                    <div class="container-wide">
+                        <div class="footer-grid">
+                            <div>
+                                <div class="footer-pill">Stay Plugged In</div>
+                                <h2 class="footer-title">Track reforms. Report issues. Stay plugged in.</h2>
+                                <p class="footer-sub">
+                                    Get short, no-spam updates when there are reform alerts, citizen reporting calls, town halls, policy updates, and youth-focused campaigns.
+                                </p>
+                                <a href="https://chat.whatsapp.com/KeHl3MtNpekKc4zbL1XW0g?mode=hqrc" target="_blank" class="btn-yerp-primary">
+                                    Join our WhatsApp Community →
+                                </a>
+                            </div>
+
+                            <div class="footer-chat-card">
+                                <div class="chat-bubble">
+                                    “This makes it easier to see whether the reforms we asked for are actually happening.”
+                                    <span class="bubble-meta">Student · Lagos</span>
+                                </div>
+                                <div class="chat-bubble right">
+                                    “Now we can report what is happening in our communities, not just complain online.”
+                                    <span class="bubble-meta">NYSC member · Abuja</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- Back to top with progress indicator-->
+            <div class="prgoress_indicator">
+                <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+                    <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+                </svg>
+            </div>
+
+            <!-- Loader -->
+            <section class="loading_overlay">
+                <div class="loader_logo">
+                    <img class="logo" src="assets/img/logo.svg" alt="YERP-Naija logo" />
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- jquery -->
+    <script src="assets/js/jquery-3.5.0.js" type="text/javascript"></script>
+    <script src="assets/js/jquery-migrate.min.js" type="text/javascript"></script>
+    <script src="assets/js/popper.min.js" type="text/javascript"></script>
+    <script src="assets/js/bootstrap.min.js" type="text/javascript"></script>
+
+    <!-- vendor files -->
+    <script src="assets/js/vendor/particles.min.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/TweenMax.min.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/ScrollMagic.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/animation.gsap.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/debug.addIndicators.min.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/swiper.min.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/countdown.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/simpleParallax.min.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/waypoints.min.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/jquery.counterup.min.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/charming.min.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/imagesloaded.pkgd.min.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/jquery.bxslider.min.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/sharer.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/sticky.min.js" type="text/javascript"></script>
+    <script src="assets/js/vendor/aos.js" type="text/javascript"></script>
+
+    <!-- main file -->
+    <script src="assets/js/main.js" type="text/javascript"></script>
+
+    <script>
+        // Home page news card feed
+        (function() {
+            const gridEl = document.getElementById('homePressGrid');
+            if (!gridEl) return;
+
+            const API_URL = 'press-api.php';
+
+            function formatDate(dateStr) {
+                if (!dateStr) return '';
+                const d = new Date(dateStr);
+                if (Number.isNaN(d.getTime())) return '';
+                return d.toLocaleDateString('en-NG', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            }
+
+            function escapeHtml(value) {
+                return String(value || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            const placeholderImages = [
+                'assets/img/charity/ch7.svg',
+                'assets/img/charity/ch6.svg',
+                'assets/img/charity/ch2.svg',
+                'assets/img/charity/ch5.svg'
+            ];
+
+            fetch(API_URL)
+                .then(r => {
+                    if (!r.ok) throw new Error('API error');
+                    return r.json();
+                })
+                .then(data => {
+                    if (!Array.isArray(data) || data.length === 0) return;
+
+                    const items = data.slice(0, 4);
+                    gridEl.innerHTML = items.map((item, index) => {
+                        const title = escapeHtml(item.title || 'YERP-Naija update');
+                        const url = escapeHtml(item.url || 'press.html');
+                        const source = escapeHtml(item.source || 'News');
+                        const date = formatDate(item.publishedAt);
+                        const type = String(item.type || 'news').toLowerCase();
+                        const tagClass = type.includes('report') ? 'report' : (type.includes('mention') ? 'mention' : '');
+                        const img = escapeHtml(item.image || placeholderImages[index % placeholderImages.length]);
+
+                        return `
+              <a href="${url}" target="_blank" rel="noopener noreferrer" class="news-card">
+                <div class="news-thumb"><img src="${img}" alt="${title}"></div>
+                <div class="news-body">
+                  <span class="news-tag ${tagClass}">${escapeHtml(type || 'news')}</span>
+                  <h3 class="news-title">${title}</h3>
+                  <div class="news-meta">
+                    <span>${date || source}</span>
+                    <span>·</span>
+                    <span>Read More</span>
+                  </div>
+                </div>
+              </a>
+            `;
+                    }).join('');
+                })
+                .catch(err => {
+                    console.warn('Home press feed error:', err);
+                    // Leave fallback cards visible.
+                });
+        })();
+    </script>
+    <script src="assets/js/home-dashboard.js"></script>
+
+</body>
+
+</html>

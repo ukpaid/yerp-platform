@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="description" content="YERP-Naija Reform Detail page for tracking the implementation of Nigeria's downloadable PVC reform." />
+  <meta name="keywords" content="YERP-Naija, Downloadable PVC, Electoral Reform, Electoral Act 2026, INEC, Youth Participation" />
+  <meta name="author" content="YERP-Naija Consortium" />
+  <meta name="theme-color" content="#22c55e" />
+
+  <title>Downloadable PVC Framework | YERP-Naija Reform Tracker</title>
+  <link rel="shortcut icon" href="assets/img/faicon.png" type="image/x-icon" />
+
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css" />
+  <link rel="stylesheet" href="assets/css/animate.css" type="text/css" />
+  <link rel="stylesheet" href="assets/css/aos.css" type="text/css" />
+  <link rel="stylesheet" href="assets/css/icons.css" type="text/css" />
+  <link rel="stylesheet" href="assets/css/main.css" type="text/css" />
+  <link rel="stylesheet" href="assets/css/normalize.css" type="text/css" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --yerp-green: #22c55e;
+      --yerp-green-dark: #059669;
+      --yerp-orange: #f97316;
+      --yerp-purple: #7c3aed;
+      --yerp-pink: #fb37ff;
+      --yerp-red: #f43f5e;
+      --yerp-blue: #06b6d4;
+      --yerp-yellow: #facc15;
+      --yerp-ink: #070b2d;
+      --yerp-muted: #59627a;
+      --yerp-bg: #fbfdff;
+      --yerp-soft: #eef3f8;
+      --yerp-card: #ffffff;
+      --shadow-soft: 0 20px 70px rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 18px 45px rgba(15, 23, 42, 0.07);
+    }
+
+    * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    body.yerp-detail-page {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 0% 8%, rgba(251, 55, 255, 0.12) 0, transparent 28%),
+        radial-gradient(circle at 100% 18%, rgba(124, 58, 237, 0.12) 0, transparent 28%),
+        radial-gradient(circle at 100% 78%, rgba(34, 197, 94, 0.14) 0, transparent 26%),
+        linear-gradient(180deg, #ffffff 0%, #f8fbff 58%, #ffffff 100%);
+      color: var(--yerp-ink);
+      font-family: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.yerp-detail-page::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .42;
+      background-image: radial-gradient(circle, rgba(7, 11, 45, .08) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
+      z-index: 0;
+    }
+
+    #wrapper, #content, main { position: relative; z-index: 1; }
+    a { color: inherit; }
+
+    .container-wide { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
+
+    .btn-yerp-primary,
+    .btn-yerp-ghost,
+    .btn-yerp-dark {
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .94rem;
+      padding: .86rem 1.45rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-yerp-primary {
+      color: #ffffff;
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 52%, #4ade80 100%);
+      box-shadow: 0 18px 42px rgba(34, 197, 94, .32);
+      border: 0;
+    }
+
+    .btn-yerp-ghost {
+      color: var(--yerp-ink);
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(203, 213, 225, .95);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, .04);
+    }
+
+    .btn-yerp-dark { color: #fff; background: #071126; border: 1px solid rgba(255,255,255,.12); }
+    .btn-yerp-primary:hover, .btn-yerp-ghost:hover, .btn-yerp-dark:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-yerp-primary:hover { color: #fff; box-shadow: 0 22px 52px rgba(34, 197, 94, .42); }
+
+    .pill-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      color: #064e3b;
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(203, 213, 225, .85);
+      border-radius: 999px;
+      padding: .42rem .82rem;
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .04);
+    }
+
+    .pill-dot { width: .62rem; height: .62rem; border-radius: 50%; background: var(--yerp-red); box-shadow: 0 0 0 7px rgba(244, 63, 94, .16); flex: 0 0 auto; }
+
+    .detail-hero { padding: 5.1rem 0 2.2rem; }
+
+    .breadcrumb-lite { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; color: #64748b; font-size: .88rem; margin-bottom: 1rem; font-weight: 700; }
+    .breadcrumb-lite a { color: #16a34a; text-decoration: none; }
+    .breadcrumb-lite a:hover { text-decoration: underline; }
+
+    .detail-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 38px; align-items: center; }
+
+    .detail-title {
+      font-size: clamp(3rem, 5vw, 5.7rem);
+      line-height: .9;
+      letter-spacing: -.07em;
+      font-weight: 900;
+      color: var(--yerp-ink);
+      margin: 1.1rem 0 1.1rem;
+      max-width: 800px;
+    }
+
+    .gradient-word { background: linear-gradient(100deg, #22c55e 0%, #f97316 45%, #fb37ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
+
+    .detail-sub { max-width: 720px; color: #46516a; font-size: 1.04rem; line-height: 1.72; margin: 0 0 1.5rem; }
+
+    .hero-action-row { display: flex; gap: .9rem; flex-wrap: wrap; align-items: center; }
+
+    .status-card {
+      border-radius: 30px;
+      padding: 1.45rem;
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(226,232,240,.95);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .score-panel {
+      border-radius: 24px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(244,63,94,.35), transparent 48%),
+        radial-gradient(circle at 100% 0%, rgba(251,55,255,.25), transparent 50%),
+        #071126;
+      padding: 1.4rem;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      position: relative;
+      min-height: 160px;
+    }
+
+    .score-panel::after {
+      content: "";
+      position: absolute;
+      right: 1.3rem;
+      top: 1.3rem;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: conic-gradient(#f43f5e 0 18%, rgba(255,255,255,.16) 18% 100%);
+      box-shadow: inset 0 0 0 14px rgba(7,17,38,.8);
+    }
+
+    .score-panel strong { display: block; font-size: 3.2rem; line-height: .95; color: #ff6b85; letter-spacing: -.06em; }
+    .score-panel span { display: block; text-transform: uppercase; letter-spacing: .08em; color: #e5e7eb; font-weight: 900; font-size: .76rem; margin-top: .4rem; }
+    .score-panel p { color: #cbd5e1; margin: 1rem 0 0; line-height: 1.55; font-size: .9rem; max-width: 250px; }
+
+    .status-stack { display: grid; gap: .8rem; }
+    .status-row { display: flex; justify-content: space-between; gap: 1rem; align-items: center; border: 1px solid rgba(226,232,240,.9); background: #fff; border-radius: 18px; padding: .95rem 1rem; }
+    .status-row span { color: #64748b; font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+    .status-row strong { color: var(--yerp-ink); font-weight: 900; }
+    .status-pill { display: inline-flex; border-radius: 999px; padding: .32rem .72rem; font-size: .72rem; font-weight: 900; }
+    .status-delayed { background: #ffe4e6; color: #e11d48; }
+    .status-watch { background: #fef3c7; color: #b45309; }
+
+    .detail-section { padding: 2rem 0; }
+
+    .content-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; }
+
+    .section-card {
+      border-radius: 26px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(226,232,240,.96);
+      box-shadow: var(--shadow-card);
+      padding: 1.55rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-eyebrow { color: #05a65b; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 900; margin-bottom: .55rem; }
+    .section-title { color: var(--yerp-ink); font-size: clamp(1.55rem, 2vw, 2.05rem); line-height: 1.05; font-weight: 900; letter-spacing: -.045em; margin: 0; }
+    .section-body { color: #59627a; font-size: .98rem; line-height: 1.75; margin: .9rem 0 0; }
+
+    .split-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 1.2rem; }
+    .info-tile { border-radius: 18px; background: #f8fafc; border: 1px solid rgba(226,232,240,.96); padding: 1rem; }
+    .info-tile strong { display:block; color: var(--yerp-ink); font-weight: 900; margin-bottom: .35rem; }
+    .info-tile span { color: #64748b; font-size: .9rem; line-height: 1.6; }
+
+    .timeline { margin-top: 1.2rem; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 17px; top: 0; bottom: 0; width: 2px; background: rgba(203,213,225,.85); }
+    .timeline-item { position: relative; display: grid; grid-template-columns: 44px minmax(0,1fr); gap: .75rem; padding-bottom: 1.1rem; }
+    .timeline-dot { width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 2px solid #22c55e; display: grid; place-items: center; font-size: .85rem; z-index: 1; }
+    .timeline-dot.warn { border-color: #f97316; }
+    .timeline-dot.red { border-color: #f43f5e; }
+    .timeline-copy { padding-top: .2rem; }
+    .timeline-copy strong { color: var(--yerp-ink); font-weight: 900; display: block; }
+    .timeline-copy span { color: #64748b; font-size: .9rem; line-height: 1.6; display: block; margin-top: .15rem; }
+
+    .evidence-list { display: grid; gap: .8rem; margin-top: 1.1rem; }
+    .evidence-item { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; gap: .8rem; align-items: center; padding: .9rem; border: 1px solid rgba(226,232,240,.96); border-radius: 18px; background: #fff; }
+    .evidence-icon { width: 40px; height: 40px; border-radius: 14px; display: grid; place-items: center; background: #ede9fe; color: #7c3aed; }
+    .evidence-item strong { display:block; color: var(--yerp-ink); font-weight: 900; font-size: .95rem; }
+    .evidence-item span { color: #64748b; font-size: .82rem; }
+    .evidence-item a { color: #16a34a; font-weight: 900; font-size: .82rem; text-decoration: none; white-space: nowrap; }
+
+    .reports-card {
+      position: sticky;
+      top: 105px;
+      border-radius: 28px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(226,232,240,.96);
+      box-shadow: var(--shadow-soft);
+      padding: 1.3rem;
+    }
+
+    .reports-head { display:flex; justify-content:space-between; gap:1rem; align-items:start; margin-bottom: 1rem; }
+    .reports-head h3 { margin:0; color:#05a65b; font-size:.84rem; letter-spacing:.08em; text-transform:uppercase; font-weight:900; }
+    .reports-head a { color:#16a34a; font-size:.8rem; font-weight:900; }
+    .report-big { border-radius: 22px; background: radial-gradient(circle at 0% 0%, rgba(34,197,94,.22), transparent 55%), #f8fafc; padding: 1rem; margin-bottom: 1rem; }
+    .report-big strong { display:block; color: var(--yerp-ink); font-size: 2.4rem; line-height: 1; letter-spacing: -.05em; font-weight: 900; }
+    .report-big span { color:#64748b; font-weight:800; font-size:.86rem; }
+
+    .report-issue-row { display:grid; grid-template-columns: 1fr auto; gap:.7rem; padding:.74rem 0; border-bottom:1px solid rgba(226,232,240,.85); align-items:center; }
+    .report-issue-row:last-child { border-bottom:0; }
+    .report-issue-row span { color: var(--yerp-ink); font-weight:800; font-size:.88rem; }
+    .report-issue-row strong { color:#64748b; font-size:.84rem; }
+
+    .recommendation-list { display:grid; gap:.85rem; margin-top:1.15rem; }
+    .recommendation-item { border-radius: 18px; padding: 1rem; background:#f8fafc; border:1px solid rgba(226,232,240,.96); display:grid; grid-template-columns: 34px minmax(0,1fr); gap:.8rem; }
+    .rec-num { width:34px; height:34px; border-radius:50%; background:#dcfce7; color:#16a34a; display:grid; place-items:center; font-weight:900; }
+    .recommendation-item strong { display:block; color: var(--yerp-ink); font-weight:900; margin-bottom:.2rem; }
+    .recommendation-item span { color:#64748b; font-size:.9rem; line-height:1.6; }
+
+    .footer-cta { background:#071126; color:#f8fafc; padding:3.6rem 0; margin-top:2rem; position:relative; overflow:hidden; }
+    .footer-cta::before { content:""; position:absolute; inset:-30%; background: radial-gradient(circle at 0% 0%, rgba(34,197,94,.25), transparent 35%), radial-gradient(circle at 100% 100%, rgba(251,55,255,.2), transparent 38%); pointer-events:none; }
+    .footer-cta .container-wide { position:relative; z-index:1; display:flex; justify-content:space-between; gap:1.5rem; align-items:center; flex-wrap:wrap; }
+    .footer-cta h2 { color:#fff; font-size: clamp(1.8rem, 3vw, 3rem); line-height:1; letter-spacing:-.06em; font-weight:900; margin:0 0 .65rem; }
+    .footer-cta p { color:#cbd5e1; margin:0; max-width:650px; line-height:1.7; }
+
+    .loading_overlay { background-color: #f8fafc; }
+
+    @media (max-width: 1199.98px) {
+      .detail-hero-grid, .content-layout { grid-template-columns: 1fr; }
+      .reports-card { position: static; }
+      .status-card { max-width: 620px; }
+    }
+
+    @media (max-width: 767.98px) {
+      .container-wide { width: min(100% - 28px, 1240px); }
+      .detail-hero { padding: 3.8rem 0 1.4rem; }
+      .detail-title { font-size: clamp(2.6rem, 13vw, 4.2rem); }
+      .split-grid { grid-template-columns: 1fr; }
+      .evidence-item { grid-template-columns: 42px minmax(0,1fr); }
+      .evidence-item a { grid-column: 2; }
+      .hero-action-row { align-items:stretch; flex-direction:column; }
+      .btn-yerp-primary, .btn-yerp-ghost, .btn-yerp-dark { width:100%; }
+    }
+  </style>
+</head>
+
+<body class="yerp-detail-page">
+  <div id="wrapper">
+    <div id="content">
+      <div id="yerp-header"></div>
+      <script>
+        fetch('header.html')
+          .then(res => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.text();
+          })
+          .then(html => {
+            document.getElementById('yerp-header').innerHTML = html;
+          })
+          .catch(err => {
+            console.error('Header include failed:', err);
+          });
+      </script>
+
+      <main>
+        <section class="detail-hero">
+          <div class="container-wide">
+            <div class="breadcrumb-lite">
+              <a href="index.html">Home</a>
+              <span>›</span>
+              <a href="reforms.html">Reform Tracker</a>
+              <span>›</span>
+              <span>Downloadable PVC Framework</span>
+            </div>
+
+            <div class="detail-hero-grid">
+              <div data-aos="fade-right">
+                <div class="pill-label"><span class="pill-dot"></span> Delayed Reform · Youth Priority</div>
+                <h1 class="detail-title">Downloadable <span class="gradient-word">PVC</span> Framework</h1>
+                <p class="detail-sub">YERP-Naija is tracking whether the downloadable voter card provision is being translated into clear regulations, voter education, technical systems, and polling-unit procedures that young Nigerians can actually use.</p>
+                <div class="hero-action-row">
+                  <a href="report-issue.html" class="btn-yerp-primary">Report a Downloadable PVC Issue ↗</a>
+                  <a href="reforms.html" class="btn-yerp-ghost">Back to All Reforms</a>
+                </div>
+              </div>
+
+              <aside class="status-card" data-aos="fade-left">
+                <div class="score-panel">
+                  <strong>18%</strong>
+                  <span>Implementation Score</span>
+                  <p>Framework, guidance, and public implementation pathway still require clarity.</p>
+                </div>
+                <div class="status-stack">
+                  <div class="status-row"><span>Status</span><strong><span class="status-pill status-delayed">Delayed</span></strong></div>
+                  <div class="status-row"><span>Category</span><strong>Electoral Act 2026</strong></div>
+                  <div class="status-row"><span>Risk Level</span><strong><span class="status-pill status-watch">High</span></strong></div>
+                  <div class="status-row"><span>Last Updated</span><strong>Q2 2026</strong></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <div class="container-wide">
+            <div class="content-layout">
+              <div>
+                <article class="section-card" data-aos="fade-up">
+                  <div class="section-eyebrow">Reform Overview</div>
+                  <h2 class="section-title">What changed?</h2>
+                  <p class="section-body">The reform introduces the idea that voters may be able to access a downloadable version of their voter card. However, the practical implementation details still need to be clearly defined by the responsible electoral authorities.</p>
+                  <div class="split-grid">
+                    <div class="info-tile"><strong>Legal Promise</strong><span>A digital or downloadable voter card option could reduce dependence on physical PVC collection alone.</span></div>
+                    <div class="info-tile"><strong>Implementation Gap</strong><span>Citizens still need clarity on eligibility, format, portal access, verification, and election-day acceptance.</span></div>
+                  </div>
+                </article>
+
+                <article class="section-card" data-aos="fade-up">
+                  <div class="section-eyebrow">Why It Matters</div>
+                  <h2 class="section-title">Impact on youth participation</h2>
+                  <p class="section-body">Young Nigerians are often mobile, digitally connected, and likely to face barriers around PVC collection, transfer, relocation, school calendars, work schedules, and distance from registration centres. A well-implemented downloadable PVC framework could reduce friction and increase readiness to participate.</p>
+                  <div class="split-grid">
+                    <div class="info-tile"><strong>Access</strong><span>Could support voters who registered but face delays or distance barriers during physical PVC collection.</span></div>
+                    <div class="info-tile"><strong>Trust</strong><span>Clear verification rules can prevent confusion at polling units and reduce the risk of eligible voters being turned away.</span></div>
+                    <div class="info-tile"><strong>Youth Mobility</strong><span>Students, NYSC members, young workers, and first-time voters may benefit from more flexible voter-card access.</span></div>
+                    <div class="info-tile"><strong>Digital Inclusion</strong><span>The reform must also consider offline, low-connectivity, and non-smartphone users.</span></div>
+                  </div>
+                </article>
+
+                <article class="section-card" data-aos="fade-up">
+                  <div class="section-eyebrow">Timeline</div>
+                  <h2 class="section-title">Actions taken and next milestones</h2>
+                  <div class="timeline">
+                    <div class="timeline-item">
+                      <div class="timeline-dot">✓</div>
+                      <div class="timeline-copy"><strong>Electoral reform passed</strong><span>Downloadable voter card provision enters public reform conversation.</span></div>
+                    </div>
+                    <div class="timeline-item">
+                      <div class="timeline-dot warn">!</div>
+                      <div class="timeline-copy"><strong>Implementation guidance pending</strong><span>YERP is tracking whether detailed INEC guidelines, portal instructions, and polling-unit procedures are published.</span></div>
+                    </div>
+                    <div class="timeline-item">
+                      <div class="timeline-dot red">•</div>
+                      <div class="timeline-copy"><strong>Citizen monitoring phase</strong><span>Reports from young voters will help identify confusion, access barriers, failed downloads, and accreditation issues.</span></div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="section-card" data-aos="fade-up">
+                  <div class="section-eyebrow">Evidence</div>
+                  <h2 class="section-title">Documents and evidence sources</h2>
+                  <p class="section-body">This section should host the legal text, official notices, YERP analysis, press statements, monitoring briefs, and verified citizen evidence used to score this reform.</p>
+                  <div class="evidence-list">
+                    <div class="evidence-item">
+                      <div class="evidence-icon">📄</div>
+                      <div><strong>Electoral Act 2026 analysis</strong><span>YERP legal and policy review of key reform provisions.</span></div>
+                      <a href="#">View</a>
+                    </div>
+                    <div class="evidence-item">
+                      <div class="evidence-icon">🏛️</div>
+                      <div><strong>INEC implementation guidance</strong><span>Placeholder for official framework, regulations, circulars, or voter education materials.</span></div>
+                      <a href="#">Pending</a>
+                    </div>
+                    <div class="evidence-item">
+                      <div class="evidence-icon">📊</div>
+                      <div><strong>YERP monitoring brief</strong><span>Quarterly update on status, risk, and citizen experience.</span></div>
+                      <a href="#">Upload</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="section-card" data-aos="fade-up">
+                  <div class="section-eyebrow">Recommendations</div>
+                  <h2 class="section-title">YERP position</h2>
+                  <p class="section-body">YERP's position is that the downloadable PVC reform should not remain a vague legal promise. It must be backed by clear rules, accessible systems, voter education, and election-day procedures that protect eligible voters.</p>
+                  <div class="recommendation-list">
+                    <div class="recommendation-item"><div class="rec-num">1</div><div><strong>Publish a formal implementation framework</strong><span>INEC should clearly define eligibility, download process, security features, and how polling officials should verify the card.</span></div></div>
+                    <div class="recommendation-item"><div class="rec-num">2</div><div><strong>Launch targeted youth voter education</strong><span>Use social media, campuses, NYSC networks, radio, and community channels to explain what is valid and what is not.</span></div></div>
+                    <div class="recommendation-item"><div class="rec-num">3</div><div><strong>Test the system before major elections</strong><span>Conduct public pilots, stress tests, and mock accreditation scenarios before deployment.</span></div></div>
+                    <div class="recommendation-item"><div class="rec-num">4</div><div><strong>Provide offline alternatives</strong><span>Ensure the reform does not exclude voters without smartphones, data, printers, or stable internet access.</span></div></div>
+                  </div>
+                </article>
+              </div>
+
+              <aside class="reports-card" data-aos="fade-left">
+                <div class="reports-head">
+                  <h3>Citizen Reports</h3>
+                  <a href="citizen-reports.html">View all</a>
+                </div>
+                <div class="report-big">
+                  <strong>489</strong>
+                  <span>Issues received on downloadable PVC questions and access barriers</span>
+                </div>
+                <div class="report-issue-row"><span>No public guidance</span><strong>45%</strong></div>
+                <div class="report-issue-row"><span>Portal unavailable</span><strong>22%</strong></div>
+                <div class="report-issue-row"><span>Verification uncertainty</span><strong>18%</strong></div>
+                <div class="report-issue-row"><span>Poll official confusion</span><strong>9%</strong></div>
+                <div class="report-issue-row"><span>Other issues</span><strong>6%</strong></div>
+                <a href="report-issue.html" class="btn-yerp-primary" style="width:100%; margin-top:1rem;">Report an Issue ↗</a>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section class="footer-cta">
+          <div class="container-wide">
+            <div>
+              <h2>Seen a problem with downloadable PVC access?</h2>
+              <p>Your report helps YERP-Naija track whether electoral reforms are working for young Nigerians in real life.</p>
+            </div>
+            <a href="report-issue.html" class="btn-yerp-primary">Submit a Citizen Report ↗</a>
+          </div>
+        </section>
+      </main>
+      <section class="loading_overlay">
+        <div class="loader_logo">
+          <img class="logo" src="assets/img/logo.svg" alt="YERP-Naija logo" />
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="assets/js/jquery-3.5.0.js" type="text/javascript"></script>
+  <script src="assets/js/jquery-migrate.min.js" type="text/javascript"></script>
+  <script src="assets/js/popper.min.js" type="text/javascript"></script>
+  <script src="assets/js/bootstrap.min.js" type="text/javascript"></script>
+  <script src="assets/js/vendor/aos.js" type="text/javascript"></script>
+  <script src="assets/js/main.js" type="text/javascript"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\CitizenReport;
+use Illuminate\Database\Seeder;
+
+class CitizenReportSeeder extends Seeder
+{
+    public function run(): void
+    {
+        CitizenReport::truncate();
+
+        $reports = [
+
+            [
+                'reference' => 'YERP-000001',
+                'reform_id' => 1,
+                'state_id' => null,
+                'lga_id' => null,
+                'category' => 'Downloadable PVC',
+                'severity' => 'high',
+                'status' => 'verified',
+                'verification_status' => 'verified',
+                'reporter_name' => 'Anonymous',
+                'reporter_phone' => null,
+                'reporter_email' => null,
+                'anonymous' => true,
+                'ward' => 'Central Ward',
+                'polling_unit' => 'PU 001',
+                'latitude' => 9.0765,
+                'longitude' => 7.3986,
+                'description' => 'Unable to download PVC despite successful registration.',
+                'incident_date' => now()->subDays(3),
+                'incident_time' => '09:15',
+                'people_affected' => 37,
+                'has_witnesses' => true,
+                'verified_by' => 1,
+                'verified_at' => now()->subDays(2),
+                'resolved_at' => null,
+                'created_at' => now()->subDays(3),
+                'updated_at' => now()->subDays(2),
+            ],
+
+            [
+                'reference' => 'YERP-000002',
+                'reform_id' => 2,
+                'state_id' => null,
+                'lga_id' => null,
+                'category' => 'BVAS / Accreditation',
+                'severity' => 'critical',
+                'status' => 'under_review',
+                'verification_status' => 'pending_review',
+                'reporter_name' => 'John Musa',
+                'reporter_phone' => '08030000001',
+                'reporter_email' => 'john@example.com',
+                'anonymous' => false,
+                'ward' => 'Ward 4',
+                'polling_unit' => 'PU 018',
+                'latitude' => 6.4550,
+                'longitude' => 3.3942,
+                'description' => 'BVAS failed repeatedly causing long queues.',
+                'incident_date' => now()->subDay(),
+                'incident_time' => '11:40',
+                'people_affected' => 120,
+                'has_witnesses' => true,
+                'verified_by' => null,
+                'verified_at' => null,
+                'resolved_at' => null,
+                'created_at' => now()->subDay(),
+                'updated_at' => now()->subDay(),
+            ],
+
+            [
+                'reference' => 'YERP-000003',
+                'reform_id' => 4,
+                'state_id' => null,
+                'lga_id' => null,
+                'category' => 'IReV / Result Upload',
+                'severity' => 'medium',
+                'status' => 'resolved',
+                'verification_status' => 'verified',
+                'reporter_name' => 'Anonymous',
+                'reporter_phone' => null,
+                'reporter_email' => null,
+                'anonymous' => true,
+                'ward' => 'Ward B',
+                'polling_unit' => 'PU 023',
+                'latitude' => 11.992,
+                'longitude' => 8.520,
+                'description' => 'Polling unit results uploaded after several hours.',
+                'incident_date' => now()->subDays(5),
+                'incident_time' => '17:05',
+                'people_affected' => 55,
+                'has_witnesses' => false,
+                'verified_by' => 1,
+                'verified_at' => now()->subDays(4),
+                'resolved_at' => now()->subDays(3),
+                'created_at' => now()->subDays(5),
+                'updated_at' => now()->subDays(3),
+            ],
+
+            [
+                'reference' => 'YERP-000004',
+                'reform_id' => 8,
+                'state_id' => null,
+                'lga_id' => null,
+                'category' => 'Accessibility Barrier',
+                'severity' => 'high',
+                'status' => 'verified',
+                'verification_status' => 'verified',
+                'reporter_name' => 'Grace Paul',
+                'reporter_phone' => '08030000022',
+                'reporter_email' => 'grace@example.com',
+                'anonymous' => false,
+                'ward' => 'North Ward',
+                'polling_unit' => 'PU 007',
+                'latitude' => 10.305,
+                'longitude' => 9.844,
+                'description' => 'Wheelchair users could not access the polling centre.',
+                'incident_date' => now()->subDays(6),
+                'incident_time' => '08:50',
+                'people_affected' => 8,
+                'has_witnesses' => true,
+                'verified_by' => 1,
+                'verified_at' => now()->subDays(5),
+                'resolved_at' => null,
+                'created_at' => now()->subDays(6),
+                'updated_at' => now()->subDays(5),
+            ],
+
+            [
+                'reference' => 'YERP-000005',
+                'reform_id' => 5,
+                'state_id' => null,
+                'lga_id' => null,
+                'category' => 'Vote Buying',
+                'severity' => 'critical',
+                'status' => 'referred',
+                'verification_status' => 'verified',
+                'reporter_name' => 'Anonymous',
+                'reporter_phone' => null,
+                'reporter_email' => null,
+                'anonymous' => true,
+                'ward' => 'South Ward',
+                'polling_unit' => 'PU 102',
+                'latitude' => 7.401,
+                'longitude' => 5.021,
+                'description' => 'Alleged vote buying outside the polling unit.',
+                'incident_date' => now()->subHours(10),
+                'incident_time' => '13:25',
+                'people_affected' => 16,
+                'has_witnesses' => true,
+                'verified_by' => 1,
+                'verified_at' => now()->subHours(7),
+                'resolved_at' => null,
+                'created_at' => now()->subHours(10),
+                'updated_at' => now()->subHours(7),
+            ],
+
+        ];
+
+        foreach ($reports as $report) {
+            CitizenReport::create($report);
+        }
+    }
+}
