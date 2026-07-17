@@ -12,7 +12,7 @@ return new class extends Migration
             $table
                 ->string('age_group', 30)
                 ->nullable()
-                ->after('email');
+                ->after('reporter_email');
         });
     }
 
